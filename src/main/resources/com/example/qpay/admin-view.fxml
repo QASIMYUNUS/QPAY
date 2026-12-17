@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="15"
+      xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.example.qpay.AdminController">
+
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20"/>
+    </padding>
+
+    <HBox alignment="CENTER_LEFT" spacing="15">
+
+        <Label text="QPAY | Administrator"
+               style="-fx-font-size: 24px; -fx-font-weight: bold;"/>
+
+        <Region HBox.hgrow="ALWAYS"/>
+
+        <Button text="Refresh" onAction="#onRefresh"/>
+        <Button text="Logout" onAction="#onLogout"/>
+
+    </HBox>
+
+    <TabPane tabClosingPolicy="UNAVAILABLE" VBox.vgrow="ALWAYS">
+
+        <Tab text="Customers">
+
+            <HBox spacing="25">
+
+                <VBox spacing="10" prefWidth="350">
+
+                    <Label text="Customer List"/>
+
+                    <ListView fx:id="customerList"
+                              VBox.vgrow="ALWAYS"/>
+
+                </VBox>
+
+                <VBox spacing="12" prefWidth="350">
+
+                    <Label text="Customer Information"/>
+
+                    <TextField fx:id="nameField"
+                               promptText="Full Name"/>
+
+                    <TextField fx:id="emailField"
+                               promptText="Email"/>
+
+                    <TextField fx:id="phoneField"
+                               promptText="Phone Number"/>
+
+                    <TextField fx:id="usernameField"
+                               promptText="Username (new customer)"/>
+
+                    <PasswordField fx:id="passwordField"
+                                   promptText="Password (new customer)"/>
+
+                    <HBox spacing="10">
+
+                        <Button text="Add Customer"
+                                onAction="#onAddCustomer"/>
+
+                        <Button text="Update Customer"
+                                onAction="#onUpdateCustomer"/>
+
+                        <Button text="Clear"
+                                onAction="#onClear"/>
+
+                    </HBox>
+
+                </VBox>
+
+            </HBox>
+
+        </Tab>
+
+        <Tab text="Accounts">
+
+            <HBox spacing="25">
+
+                <VBox spacing="10" prefWidth="450">
+
+                    <Label text="All Accounts"/>
+
+                    <ListView fx:id="accountList"
+                              VBox.vgrow="ALWAYS"/>
+
+                    <Label fx:id="accountDetails"
+                           wrapText="true"/>
+
+                    <HBox spacing="10">
+
+                        <Button text="Freeze"
+                                onAction="#onFreeze"/>
+
+                        <Button text="Activate"
+                                onAction="#onActivate"/>
+
+                        <Button text="Close Account"
+                                onAction="#onCloseAccount"/>
+
+                    </HBox>
+
+                </VBox>
+
+                <VBox spacing="12" prefWidth="350">
+
+                    <Label text="Open New Account"/>
+
+                    <ComboBox fx:id="customerBox"
+                              promptText="Select Customer"
+                              maxWidth="Infinity"/>
+
+                    <ComboBox fx:id="accountTypeBox"
+                              promptText="Account Type"
+                              maxWidth="Infinity"/>
+
+                    <TextField fx:id="openingBalanceField"
+                               promptText="Opening Balance"/>
+
+                    <Button text="Open Account"
+                            onAction="#onOpenAccount"/>
+
+                </VBox>
+
+            </HBox>
+
+        </Tab>
+
+        <Tab text="Statements">
+
+            <VBox spacing="12">
+
+                <ComboBox fx:id="statementAccountBox"
+                          promptText="Select Account"
+                          prefWidth="450"/>
+
+                <HBox spacing="12">
+
+                    <Button text="Mini Statement"
+                            onAction="#onMiniStatement"/>
+
+                    <Button text="Full Statement"
+                            onAction="#onFullStatement"/>
+
+                </HBox>
+
+                <TextArea fx:id="statementArea"
+                          editable="false"
+                          wrapText="true"
+                          VBox.vgrow="ALWAYS"/>
+
+            </VBox>
+
+        </Tab>
+
+        <Tab text="Change Password">
+
+            <VBox spacing="12" maxWidth="350">
+
+                <PasswordField fx:id="oldPasswordField"
+                               promptText="Current Password"/>
+
+                <PasswordField fx:id="newPasswordField"
+                               promptText="New Password"/>
+
+                <Button text="Change Password"
+                        onAction="#onChangePassword"/>
+
+            </VBox>
+
+        </Tab>
+
+    </TabPane>
+
+    <Label fx:id="messageLabel" wrapText="true"/>
+
+</VBox>

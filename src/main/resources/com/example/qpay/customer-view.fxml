@@ -1,0 +1,204 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="18"
+      xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.example.qpay.CustomerController">
+
+    <padding>
+        <Insets top="24" right="30" bottom="24" left="30"/>
+    </padding>
+
+    <HBox alignment="CENTER_LEFT" spacing="15">
+
+        <Label text="QPAY" styleClass="app-title"/>
+
+        <Region HBox.hgrow="ALWAYS"/>
+
+        <Button text="Refresh"
+                styleClass="button,secondary"
+                onAction="#onRefresh"/>
+
+        <Button text="Logout"
+                styleClass="button,outline"
+                onAction="#onLogout"/>
+
+    </HBox>
+
+    <Label fx:id="welcomeLabel"
+           styleClass="page-title"/>
+
+    <HBox spacing="18">
+
+        <VBox spacing="10"
+              styleClass="balance-card"
+              HBox.hgrow="ALWAYS">
+
+            <Label text="Available Balance"
+                   styleClass="balance-caption"/>
+
+            <Label fx:id="balanceLabel"
+                   styleClass="balance-amount"/>
+
+            <Label fx:id="accountStatusLabel"
+                   styleClass="balance-status"/>
+
+        </VBox>
+
+        <VBox spacing="12"
+              styleClass="surface"
+              prefWidth="420"
+              alignment="CENTER_LEFT">
+
+            <Label text="Your Account"
+                   styleClass="section-title"/>
+
+            <ComboBox fx:id="accountBox"
+                      promptText="Select Your Account"
+                      maxWidth="Infinity"/>
+
+        </VBox>
+
+    </HBox>
+
+    <TabPane tabClosingPolicy="UNAVAILABLE"
+             VBox.vgrow="ALWAYS">
+
+        <Tab text="Banking">
+
+            <HBox spacing="20">
+
+                <VBox spacing="15"
+                      styleClass="surface"
+                      HBox.hgrow="ALWAYS">
+
+                    <Label text="Manage Funds"
+                           styleClass="section-title"/>
+
+                    <Label text="Transaction Amount (PKR)"
+                           styleClass="muted"/>
+
+                    <TextField fx:id="amountField"
+                               promptText="Enter Amount"/>
+
+                    <HBox spacing="12">
+
+                        <Button text="+ Deposit"
+                                styleClass="button,quick-action"
+                                maxWidth="Infinity"
+                                HBox.hgrow="ALWAYS"
+                                onAction="#onDeposit"/>
+
+                        <Button text="Withdraw"
+                                styleClass="button,quick-action"
+                                maxWidth="Infinity"
+                                HBox.hgrow="ALWAYS"
+                                onAction="#onWithdraw"/>
+
+                    </HBox>
+
+                </VBox>
+
+                <VBox spacing="15"
+                      styleClass="surface"
+                      HBox.hgrow="ALWAYS">
+
+                    <Label text="Send Money"
+                           styleClass="section-title"/>
+
+                    <Label text="Transfer the entered transaction amount"
+                           styleClass="muted"
+                           wrapText="true"/>
+
+                    <TextField fx:id="destinationField"
+                               promptText="Recipient Account Number"/>
+
+                    <Button text="Transfer Money"
+                            maxWidth="Infinity"
+                            onAction="#onTransfer"/>
+
+                </VBox>
+
+            </HBox>
+
+        </Tab>
+
+        <Tab text="Statements">
+
+            <VBox spacing="15">
+
+                <Label text="Transaction History"
+                       styleClass="section-title"/>
+
+                <HBox spacing="12">
+
+                    <Button text="Recent Transactions"
+                            styleClass="button,secondary"
+                            onAction="#onMiniStatement"/>
+
+                    <Button text="Full Statement"
+                            onAction="#onFullStatement"/>
+
+                </HBox>
+
+                <TextArea fx:id="statementArea"
+                          editable="false"
+                          wrapText="true"
+                          VBox.vgrow="ALWAYS"/>
+
+            </VBox>
+
+        </Tab>
+
+        <Tab text="My Profile">
+
+            <VBox spacing="15"
+                  styleClass="surface"
+                  maxWidth="450">
+
+                <Label text="Personal Information"
+                       styleClass="section-title"/>
+
+                <Separator/>
+
+                <Label fx:id="profileName"/>
+                <Label fx:id="profileEmail"/>
+                <Label fx:id="profilePhone"/>
+                <Label fx:id="profileUsername"/>
+
+            </VBox>
+
+        </Tab>
+
+        <Tab text="Security">
+
+            <VBox spacing="15"
+                  styleClass="surface"
+                  maxWidth="400">
+
+                <Label text="Change Password"
+                       styleClass="section-title"/>
+
+                <PasswordField fx:id="oldPasswordField"
+                               promptText="Current Password"/>
+
+                <PasswordField fx:id="newPasswordField"
+                               promptText="New Password"/>
+
+                <Button text="Update Password"
+                        maxWidth="Infinity"
+                        onAction="#onChangePassword"/>
+
+            </VBox>
+
+        </Tab>
+
+    </TabPane>
+
+    <Label fx:id="messageLabel" wrapText="true"/>
+
+</VBox>

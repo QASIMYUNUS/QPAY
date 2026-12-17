@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox alignment="CENTER" spacing="20"
+      xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.example.qpay.LoginController">
+
+  <padding>
+    <Insets top="25" right="30" bottom="25" left="30"/>
+  </padding>
+
+  <VBox alignment="CENTER" spacing="4">
+
+    <Label text="QPAY"
+           styleClass="app-title"/>
+
+    <Label text="One solution to all banking problems"
+           styleClass="muted"/>
+
+  </VBox>
+
+  <VBox spacing="12"
+        styleClass="surface"
+        maxWidth="350">
+
+    <Label text="Sign In"
+           styleClass="section-title"/>
+
+    <ComboBox fx:id="roleBox"
+              promptText="Select Role"
+              maxWidth="Infinity"/>
+
+    <TextField fx:id="usernameField"
+               promptText="Username"/>
+
+    <PasswordField fx:id="passwordField"
+                   promptText="Password"/>
+
+    <Button text="Login"
+            maxWidth="Infinity"
+            defaultButton="true"
+            onAction="#onLogin"/>
+
+    <Label fx:id="messageLabel"
+           wrapText="true"
+           style="-fx-text-fill: #A33B32;"/>
+
+  </VBox>
+
+</VBox>
